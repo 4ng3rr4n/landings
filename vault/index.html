@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMTExODI3Ii8+PHBhdGggZD0iTTI1IDI1TDUwIDc1TDc1IDI1IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMTIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSIvPjxyZWN0IHg9Ijc2IiB5PSI3MiIgd2lkdGg9IjIwIiBoZWlnaHQ9IjE4IiByeD0iMyIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik04MCA3MlY2NWE2IDYgMCAwIDEgMTIgMHY3IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMy41IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI4NiIgY3k9IjgwIiByPSIyIiBmaWxsPSIjMTExODI3Ii8+PHJlY3QgeD0iODQuNzUiIHk9IjgwIiB3aWR0aD0iMi41IiBoZWlnaHQ9IjQiIHJ4PSIxIiBmaWxsPSIjMTExODI3Ii8+PC9zdmc+">
+    <title>Vault — Облачное хранилище нового поколения</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- БАЗОВЫЕ ПЕРЕМЕННЫЕ (СВЕТЛАЯ ТЕМА) --- */
+        :root {
+            --bg-main: #ffffff;
+            --bg-soft: #f9fafb;
+            --text-dark: #111827;
+            --text-muted: #6b7280;
+            --accent: #4f46e5;
+            --accent-hover: #4338ca;
+            --accent-light: #eef2ff;
+            --border: #e5e7eb;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --header-bg: rgba(255, 255, 255, 0.8);
+            --hero-glow: rgba(79, 70, 229, 0.15);
+            --radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* --- АДАПТИВНАЯ ТЕМНАЯ ТЕМА (СИСТЕМНАЯ) --- */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-main: #111827;
+                --bg-soft: #1f2937;
+                --text-dark: #f3f4f6;
+                --text-muted: #9ca3af;
+                --accent: #818cf8;
+                --accent-hover: #6366f1;
+                --accent-light: rgba(129, 140, 248, 0.15);
+                --border: #374151;
+                --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+                --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+                --header-bg: rgba(17, 24, 39, 0.85);
+                --hero-glow: rgba(129, 140, 248, 0.1);
+            }
+        }
+
+        /* --- ПРИНУДИТЕЛЬНО СВЕТЛАЯ (ЕСЛИ ЮЗЕР ПЕРЕКЛЮЧИЛ) --- */
+        html.light-mode {
+            --bg-main: #ffffff; --bg-soft: #f9fafb; --text-dark: #111827; --text-muted: #6b7280;
+            --accent: #4f46e5; --accent-hover: #4338ca; --accent-light: #eef2ff;
+            --border: #e5e7eb; --header-bg: rgba(255, 255, 255, 0.8); --hero-glow: rgba(79, 70, 229, 0.15);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- ПРИНУДИТЕЛЬНО ТЕМНАЯ (ЕСЛИ ЮЗЕР ПЕРЕКЛЮЧИЛ) --- */
+        html.dark-mode {
+            --bg-main: #111827; --bg-soft: #1f2937; --text-dark: #f3f4f6; --text-muted: #9ca3af;
+            --accent: #818cf8; --accent-hover: #6366f1; --accent-light: rgba(129, 140, 248, 0.15);
+            --border: #374151; --header-bg: rgba(17, 24, 39, 0.85); --hero-glow: rgba(129, 140, 248, 0.1);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3); --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+        }
+
+        /* --- БАЗА --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif; background-color: var(--bg-main); color: var(--text-dark);
+            line-height: 1.6; overflow-x: hidden; transition: background-color 0.3s, color 0.3s;
+        }
+        h1, h2, h3 { font-family: 'Outfit', sans-serif; font-weight: 800; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        section { padding: 120px 0; }
+
+        /* --- НАВИГАЦИЯ --- */
+        header {
+            position: fixed; top: 0; width: 100%; z-index: 100;
+            background: var(--header-bg); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
+            transition: background-color 0.3s;
+        }
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            height: 72px; max-width: 1200px; margin: 0 auto; padding: 0 24px;
+        }
+        .logo { font-family: 'Outfit', sans-serif; font-size: 24px; font-weight: 800; letter-spacing: -1px; }
+        .nav-links { display: flex; gap: 32px; font-size: 15px; font-weight: 500; color: var(--text-muted); }
+        .nav-links a:hover { color: var(--accent); }
+        .nav-right { display: flex; align-items: center; gap: 16px; }
+        
+        /* Кнопка переключения темы */
+        .theme-toggle {
+            background: none; border: 1px solid var(--border); color: var(--text-dark);
+            width: 42px; height: 42px; border-radius: 50%; cursor: pointer; font-size: 16px;
+            display: flex; align-items: center; justify-content: center; transition: var(--transition);
+        }
+        .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+        .nav-cta {
+            background: var(--text-dark); color: var(--bg-main); padding: 10px 20px;
+            border-radius: 50px; font-weight: 500; font-size: 14px; transition: var(--transition);
+        }
+        .nav-cta:hover { background: var(--accent); transform: translateY(-1px); }
+
+        /* --- ГЛАВНАЯ --- */
+        #home {
+            padding-top: 160px; padding-bottom: 100px;
+            display: flex; flex-direction: column; align-items: center; text-align: center;
+            position: relative; overflow: hidden;
+        }
+        #home::before {
+            content: ''; position: absolute; width: 800px; height: 800px;
+            background: radial-gradient(circle, var(--hero-glow) 0%, rgba(255,255,255,0) 70%);
+            top: -200px; z-index: -1; filter: blur(40px);
+        }
+        .hero-title { font-size: 72px; line-height: 1.1; letter-spacing: -2px; margin-bottom: 24px; max-width: 800px; }
+        .hero-sub { font-size: 20px; color: var(--text-muted); max-width: 540px; margin: 0 auto 40px; font-weight: 300; }
+        .btn-primary {
+            background: var(--accent); color: white; padding: 16px 32px; border: none;
+            border-radius: 50px; font-size: 16px; font-weight: 600; cursor: pointer;
+            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3); transition: var(--transition);
+        }
+        .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 20px 25px -5px rgba(79, 70, 229, 0.4); }
+
+        /* --- ВОЗМОЖНОСТИ --- */
+        #features { background: var(--bg-soft); transition: background-color 0.3s; }
+        .section-header { text-align: center; margin-bottom: 64px; }
+        .section-title { font-size: 48px; letter-spacing: -1px; margin-bottom: 16px; }
+        .section-desc { color: var(--text-muted); font-size: 18px; max-width: 500px; margin: 0 auto; }
+        .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+        .feature-card {
+            background: var(--bg-main); padding: 32px; border-radius: var(--radius);
+            border: 1px solid var(--border); transition: var(--transition);
+        }
+        .feature-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); border-color: transparent; }
+        .feature-icon { font-size: 24px; color: var(--accent); margin-bottom: 20px; background: var(--accent-light); width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 12px; }
+        .feature-title { font-size: 20px; margin-bottom: 12px; font-weight: 600; }
+        .feature-text { color: var(--text-muted); font-size: 15px; }
+
+        /* --- БЕЗОПАСНОСТЬ --- */
+        .security-content { display: flex; align-items: center; gap: 80px; }
+        .security-text { flex: 1; }
+        .security-text h2 { font-size: 48px; letter-spacing: -1px; margin-bottom: 24px; line-height: 1.2; }
+        .security-text p { color: var(--text-muted); font-size: 16px; margin-bottom: 32px; }
+        .security-list { display: flex; flex-direction: column; gap: 16px; }
+        .security-list li { display: flex; align-items: center; gap: 12px; font-weight: 500; }
+        .security-list i { color: var(--accent); }
+        .security-visual { flex: 1; height: 400px; background: var(--bg-soft); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; font-size: 120px; border: 1px solid var(--border); transition: var(--transition); }
+
+        /* --- ТАРИФЫ --- */
+        #pricing { background: var(--bg-soft); transition: background-color 0.3s; }
+        .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: center; }
+        .pricing-card {
+            background: var(--bg-main); padding: 40px; border-radius: var(--radius);
+            border: 1px solid var(--border); text-align: center; transition: var(--transition);
+        }
+        .pricing-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+        .pricing-card.popular { border: 2px solid var(--accent); transform: scale(1.05); box-shadow: var(--shadow-lg); position: relative; }
+        .popular-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--accent); color: white; font-size: 12px; font-weight: 600; padding: 4px 16px; border-radius: 50px; }
+        .plan-name { font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+        .plan-price { font-family: 'Outfit', sans-serif; font-size: 48px; font-weight: 800; margin-bottom: 24px; }
+        .plan-price span { font-size: 16px; font-weight: 400; color: var(--text-muted); }
+        .plan-features { text-align: left; margin-bottom: 32px; display: flex; flex-direction: column; gap: 12px; }
+        .plan-features li { font-size: 14px; color: var(--text-muted); display: flex; align-items: center; gap: 10px; }
+        .plan-features i { color: var(--accent); font-size: 12px; }
+        .btn-outline {
+            width: 100%; padding: 12px; border: 1px solid var(--border); background: transparent;
+            border-radius: 50px; font-weight: 600; cursor: pointer; color: var(--text-dark); transition: var(--transition);
+        }
+        .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+        /* --- FAQ --- */
+        .faq-list { max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+        details { background: var(--bg-soft); border-radius: var(--radius); overflow: hidden; transition: var(--transition); }
+        summary { padding: 24px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+        summary::after { content: '+'; font-size: 24px; color: var(--accent); transition: var(--transition); }
+        details[open] summary::after { transform: rotate(45deg); }
+        .faq-answer { padding: 0 24px 24px; color: var(--text-muted); line-height: 1.7; }
+
+        /* --- ФУТЕР --- */
+        footer { border-top: 1px solid var(--border); padding: 60px 0 40px; background: var(--bg-main); transition: var(--transition); }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 60px; }
+        .footer-desc { color: var(--text-muted); font-size: 14px; margin-top: 16px; max-width: 300px; }
+        .footer-col h4 { font-size: 14px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; color: var(--text-dark); }
+        .footer-col a { display: block; font-size: 14px; color: var(--text-muted); margin-bottom: 12px; transition: var(--transition); }
+        .footer-col a:hover { color: var(--accent); }
+        .copyright { text-align: center; font-size: 13px; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 30px; }
+
+        /* --- МОДАЛЬНОЕ ОКНО --- */
+        .modal-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6); z-index: 1000; justify-content: center; align-items: center;
+            backdrop-filter: blur(4px);
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-box {
+            background: var(--bg-main); padding: 40px; border-radius: var(--radius); max-width: 450px; width: 90%;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); position: relative; border: 1px solid var(--border);
+        }
+        .modal-close {
+            position: absolute; top: 15px; right: 20px; background: none; border: none;
+            font-size: 28px; cursor: pointer; color: var(--text-muted); line-height: 1;
+        }
+        .modal-close:hover { color: var(--text-dark); }
+        .modal-text { font-size: 16px; color: var(--text-dark); margin-bottom: 24px; line-height: 1.5; }
+        .modal-input {
+            width: 100%; padding: 14px 16px; border: 2px solid var(--border); border-radius: 12px;
+            font-size: 16px; font-family: 'Inter', sans-serif; outline: none; transition: var(--transition);
+            background: var(--bg-soft); color: var(--text-dark);
+        }
+        .modal-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light); }
+        .modal-input.input-error { border-color: #ef4444 !important; box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15) !important; }
+        .modal-btn { width: 100%; margin-top: 24px; }
+        .modal-notification { font-size: 13px; color: #ef4444; margin-top: 12px; min-height: 20px; }
+
+        /* --- АДАПТИВНОСТЬ --- */
+        @media (max-width: 992px) {
+            .hero-title { font-size: 48px; }
+            .features-grid, .pricing-grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+            .pricing-card.popular { transform: none; }
+            .security-content { flex-direction: column; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            section { padding: 80px 0; }
+            .hero-title { font-size: 36px; }
+            .section-title, .security-text h2 { font-size: 32px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="#home" class="logo">Vault</a>
+            <ul class="nav-links">
+                <li><a href="#features">Возможности</a></li>
+                <li><a href="#security">Безопасность</a></li>
+                <li><a href="#pricing">Тарифы</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+            <div class="nav-right">
+                <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="#pricing" class="nav-cta">Начать бесплатно</a>
+            </div>
+        </nav>
+    </header>
+
+    <section id="home">
+        <div class="container">
+            <h1 class="hero-title">Пространство для ваших файлов, которое всегда с вами</h1>
+            <p class="hero-sub">Никаких сложных настроек. Только ваша работа. Синхронизируйте данные на любых устройствах за секунды.</p>
+            <a href="#pricing" class="btn-primary">Попробовать бесплатно</a>
+        </div>
+    </section>
+
+    <section id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Всё, что нужно для работы</h2>
+                <p class="section-desc">Мы убрали всё лишнее, оставив только инструменты, которые реально ускоряют ваш процесс.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                    <h3 class="feature-title">Мгновенная синхронизация</h3>
+                    <p class="feature-text">Изменения сохраняются в реальном времени. Начните работу на телефоне, продолжите на компьютере без задержек.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-users"></i></div>
+                    <h3 class="feature-title">Совместная работа</h3>
+                    <p class="feature-text">Делитесь папками и файлами с командой. Настраивайте права доступа: чтение, комментирование или редактирование.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-history"></i></div>
+                    <h3 class="feature-title">Версионность файлов</h3>
+                    <p class="feature-text">Случайно удалили важный документ? Восстановите любую версию файла за последние 30 дней в один клик.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="security">
+        <div class="container">
+            <div class="security-content">
+                <div class="security-text">
+                    <h2>Ваши данные под семью замками</h2>
+                    <p>Мы верим, что приватность — это не опция, а базовое право. Поэтому безопасность встроена в архитектуру Vault.</p>
+                    <ul class="security-list">
+                        <li><i class="fas fa-shield-halved"></i> Сквозное шифрование (E2EE)</li>
+                        <li><i class="fas fa-fingerprint"></i> Двухфакторная аутентификация (2FA)</li>
+                        <li><i class="fas fa-eye-slash"></i> Zero-knowledge архитектура</li>
+                    </ul>
+                </div>
+                <div class="security-visual">🛡️</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Простые и честные тарифы</h2>
+                <p class="section-desc">Начните бесплатно. Масштабируйтесь по мере роста ваших потребностей.</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3 class="plan-name">Персональный</h3>
+                    <div class="plan-price">Бесплатно</div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> 10 ГБ данных</li>
+                        <li><i class="fas fa-check"></i> Макс. 3 устройства</li>
+                        <li><i class="fas fa-check"></i> Восстановление файлов — 0 дней</li>
+                    </ul>
+                    <button class="btn-outline">Начать</button>
+                </div>
+                <div class="pricing-card popular">
+                    <div class="popular-badge">Популярный</div>
+                    <h3 class="plan-name">Профессиональный</h3>
+                    <div class="plan-price">$9.99 <span>/ месяц</span></div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> 1 ТБ данных</li>
+                        <li><i class="fas fa-check"></i> Макс. 10 устройств</li>
+                        <li><i class="fas fa-check"></i> Восстановление файлов — 30 дней</li>
+                    </ul>
+                    <button class="btn-primary" style="width: 100%; box-shadow: none;">Попробовать 14 дней</button>
+                </div>
+                <div class="pricing-card">
+                    <h3 class="plan-name">Командный</h3>
+                    <div class="plan-price">от $19.99 <span>/ месяц</span></div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> SSO</li>
+                        <li><i class="fas fa-check"></i> Пользовательские и групповые квоты</li>
+                        <li><i class="fas fa-check"></i> Совместная работа</li>
+                        <li><i class="fas fa-check"></i> Приоритетная поддержка 24/7</li>
+                    </ul>
+                    <button class="btn-outline">Связаться с нами</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Частые вопросы</h2>
+                <p class="section-desc">Не нашли ответ? Напишите нам, мы ответим за 10 минут.</p>
+            </div>
+            <div class="faq-list">
+                <details>
+                    <summary>Что произойдет с моими файлами, если закончится бесплатный тариф?</summary>
+                    <div class="faq-answer">Ничего страшного. Ваши файлы останутся в безопасности. Вы сможете их скачать, но загрузка новых и синхронизация временно приостановятся, пока не освободите место или не купите тариф.</div>
+                </details>
+                <details>
+                    <summary>Могу ли я увеличить объем хранения позже?</summary>
+                    <div class="faq-answer">Да, вы можете изменить свой тариф в любой момент в личном кабинете. Разница в стоимости будет пересчитана автоматически.</div>
+                </details>
+                <details>
+                    <summary>Поддерживает ли Vault работу в офлайне?</summary>
+                    <div class="faq-answer">Конечно. Наши десктопные и мобильные приложения позволяют делать файлы доступными для офлайн-работы. Как только появится интернет, они синхронизируются.</div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="logo">Vault</div>
+                    <p class="footer-desc">Облачное хранилище, которое ставит вашу приватность и скорость работы на первое место.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Продукт</h4>
+                    <a href="#features">Возможности</a>
+                    <a href="#pricing">Тарифы</a>
+                    <a href="#">Обновления</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Компания</h4>
+                    <a href="#">О нас</a>
+                    <a href="#">Блог</a>
+                    <a href="#">Карьера</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Поддержка</h4>
+                    <a href="#faq">FAQ</a>
+                    <a href="#">Контакты</a>
+                    <a href="#">Политика конф.</a>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; <span id="current-year"></span> Vault. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно регистрации -->
+    <div class="modal-overlay" id="regModal">
+        <div class="modal-box">
+            <button class="modal-close" id="closeModal">&times;</button>
+            <p class="modal-text">Регистрация новых пользователей временно доступна только по приглашению.</p>
+            <input type="text" class="modal-input" id="inviteCode" placeholder="Введите код приглашения" maxlength="32" autocomplete="off">
+            <div class="modal-notification" id="modalNotif"></div>
+            <button class="btn-primary modal-btn" id="submitCode">Зарегистрироваться</button>
+        </div>
+    </div>
+
+    <script>
+        // 1. Динамический год
+        const year = new Date().getFullYear();
+        document.getElementById('current-year').textContent = year;
+
+        // 2. Логика переключателя темы
+        const themeToggle = document.getElementById('themeToggle');
+        const htmlElement = document.documentElement;
+        const icon = themeToggle.querySelector('i');
+
+        // Функция для применения темы
+        function setTheme(mode) {
+            if (mode === 'dark') {
+                htmlElement.classList.add('dark-mode');
+                htmlElement.classList.remove('light-mode');
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                htmlElement.classList.add('light-mode');
+                htmlElement.classList.remove('dark-mode');
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        }
+
+        // Проверяем сохраненный выбор при загрузке
+        const savedTheme = localStorage.getItem('vault-theme');
+        if (savedTheme) {
+            setTheme(savedTheme);
+        } else {
+            // Если сохраненного нет, проверяем системные настройки
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun'); // Меняем иконку, чтобы показать, что можно выключить
+            }
+        }
+
+        // Обработчик клика
+        themeToggle.addEventListener('click', () => {
+            const isCurrentlyDark = htmlElement.classList.contains('dark-mode') || 
+                                    (!htmlElement.classList.contains('light-mode') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            
+            const newMode = isCurrentlyDark ? 'light' : 'dark';
+            setTheme(newMode);
+            localStorage.setItem('vault-theme', newMode);
+        });
+
+        // 3. Логика модального окна
+        const modal = document.getElementById('regModal');
+        const modalClose = document.getElementById('closeModal');
+        const inviteInput = document.getElementById('inviteCode');
+        const submitBtn = document.getElementById('submitCode');
+        const notif = document.getElementById('modalNotif');
+
+        document.querySelectorAll('.pricing-card button, .pricing-card a.btn-primary').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                modal.classList.add('active');
+                notif.textContent = ''; 
+                inviteInput.value = '';
+                inviteInput.classList.remove('input-error');
+            });
+        });
+
+        modalClose.addEventListener('click', () => modal.classList.remove('active'));
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) modal.classList.remove('active');
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                modal.classList.remove('active');
+            }
+        });
+
+        inviteInput.addEventListener('input', function() {
+            let val = this.value;
+            if (!/^[a-zA-Z0-9-]*$/.test(val)) {
+                this.classList.add('input-error');
+                this.value = val.replace(/[^a-zA-Z0-9-]/g, '');
+            } else {
+                this.classList.remove('input-error');
+            }
+            if (this.value.length > 32) {
+                this.value = this.value.substring(0, 32);
+            }
+        });
+
+        submitBtn.addEventListener('click', function() {
+            notif.textContent = ''; 
+            if (inviteInput.value.trim() === '') {
+                notif.textContent = 'Регистрация без кода приглашения невозможна';
+                inviteInput.classList.add('input-error');
+                return;
+            }
+            const originalText = this.textContent;
+            this.textContent = 'Проверка...';
+            this.disabled = true;
+            setTimeout(() => {
+                notif.textContent = 'Код приглашения не распознан';
+                this.textContent = originalText;
+                this.disabled = false;
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
